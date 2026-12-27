@@ -37,11 +37,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.cyb3rl00m.prune.core.model.AppPackage
 import io.github.cyb3rl00m.prune.core.model.ChangeType
+import io.github.cyb3rl00m.prune.R
 import io.github.cyb3rl00m.prune.core.model.PackageStatus
 import io.github.cyb3rl00m.prune.core.model.Risk
 import io.github.cyb3rl00m.prune.core.model.Source
@@ -174,11 +177,20 @@ fun AppDetailScreen(vm: AppViewModel, nav: Nav, pkg: String) {
         item { SectionHeader("What it is") }
         item {
             PruneCard {
-                Text(c.description, style = MaterialTheme.typography.bodyMedium)
+                val isRussian = LocalContext.current.resources.configuration.locales[0]?.language == "ru"
+                val description = if (isRussian) c.descriptionRu?.takeIf { it.isNotBlank() } ?: c.description
+                    else c.description
+                Text(description, style = MaterialTheme.typography.bodyMedium)
                 c.notes.forEach { Spacer(Modifier.height(6.dp)); Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 if (c.communityTier != null) {
                     Spacer(Modifier.height(8.dp))
-                    Text("Community rating (UAD-ng): ${c.communityTier}", style = MaterialTheme.typography.labelSmall,
+                    val tier = when (c.communityTier) {
+                        "Recommended" -> stringResource(R.string.uad_rating_recommended)
+                        "Advanced" -> stringResource(R.string.uad_rating_advanced)
+                        "Expert" -> stringResource(R.string.uad_rating_expert)
+                        else -> c.communityTier.orEmpty()
+                    }
+                    Text(stringResource(R.string.plan_community_rating, tier), style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -225,7 +237,14 @@ fun AppDetailScreen(vm: AppViewModel, nav: Nav, pkg: String) {
         }
         if (app.facts.isSystem || c.source == Source.PRELOAD) {
             item { SectionHeader("How to bring it back") }
-            item { PruneCard { Text(c.recovery, style = MaterialTheme.typography.bodySmall) } }
+            item {
+                val recoveryText = if (c.recoveryUsesSystemTemplate) {
+                    stringResource(R.string.recovery_system_instructions, app.packageName)
+                } else {
+                    stringResource(R.string.recovery_user_instructions).takeIf { c.recovery.isNotBlank() } ?: c.recovery
+                }
+                PruneCard { Text(recoveryText, style = MaterialTheme.typography.bodySmall) }
+            }
         }
         item { SectionHeader("Actions") }
         item {
