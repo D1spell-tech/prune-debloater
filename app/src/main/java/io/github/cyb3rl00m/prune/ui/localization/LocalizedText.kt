@@ -625,7 +625,7 @@ private fun translateDynamic(text: String, context: android.content.Context): St
         return "Требуют проверки: ${it.groupValues[1]}"
     }
     Regex("^(.+) undone$").matchEntire(text)?.let {
-        return "Отменено: ${it.groupValues[1]}"
+        return "Восстановлено: ${it.groupValues[1]}"
     }
     Regex("^Restore all (\\d+)…$").matchEntire(text)?.let {
         return "Восстановить всё (${it.groupValues[1]})…"
@@ -678,7 +678,7 @@ private fun translateDynamic(text: String, context: android.content.Context): St
         return context.getString(R.string.home_last_scan, it.groupValues[1], it.groupValues[2])
     }
     Regex("^Undo: (.+)$").matchEntire(text)?.let {
-        return "Отменить: ${it.groupValues[1]}"
+        return "Восстановить: ${it.groupValues[1]}"
     }
     Regex("^Origin: (.+) · via (.+)$").matchEntire(text)?.let {
         return "Источник: ${it.groupValues[1]} · способ: ${it.groupValues[2]}"
