@@ -88,7 +88,7 @@
     <string name="no_packages">No packages</string>
     <string name="no_filter_matches">Nothing matches these filters.</string>
     <string name="package_not_installed">This package is not installed.</string>
-    <string name="protected">Protected</string>
+    <string name="risk_protected_label">Protected</string>
     <string name="package_will_not_change">Prune will not disable or remove this package.</string>
     <string name="what_it_is">What it is</string>
     <string name="before_you_change">Before you change it</string>
