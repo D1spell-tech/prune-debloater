@@ -32,9 +32,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.cyb3rl00m.prune.R
 import io.github.cyb3rl00m.prune.core.history.Batch
 import io.github.cyb3rl00m.prune.core.model.PackageStatus
 import io.github.cyb3rl00m.prune.ui.AppViewModel
@@ -80,7 +82,7 @@ fun RestoreScreen(vm: AppViewModel, nav: Nav) {
             }
             1 -> {
                 item {
-                    Text("System packages that are currently disabled or removed for this user — by Prune or by any other tool.",
+                    Text(stringResource(R.string.system_packages_off),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (off.isEmpty()) item { EmptyState("All system packages are on", "Nothing to restore.", Icons.Outlined.CheckCircle) }
@@ -91,40 +93,40 @@ fun RestoreScreen(vm: AppViewModel, nav: Nav) {
                 }
                 items(off, key = { it.packageName }) { a ->
                     PackageRow(a, onClick = { nav.go(Routes.app(a.packageName)) }, trailing = {
-                        TextButton(onClick = { if (vm.restorePackages(listOf(a))) nav.go(Routes.REVIEW) }) { Text("Restore") }
+                        TextButton(onClick = { if (vm.restorePackages(listOf(a))) nav.go(Routes.REVIEW) }) { Text(stringResource(R.string.nav_restore)) }
                     })
                 }
             }
             else -> {
                 item {
                     PruneCard {
-                        Text("Restore original state", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.restore_original), style = MaterialTheme.typography.titleSmall)
                         Text("Puts every package Prune ever changed back to the state it had the first time Prune touched it (${history.originals.size} packages recorded).",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(10.dp))
                         Button(onClick = { if (vm.restoreAllOriginals()) nav.go(Routes.REVIEW) },
-                            modifier = Modifier.fillMaxWidth().testTag("restore_originals")) { Text("Review restore…") }
+                            modifier = Modifier.fillMaxWidth().testTag("restore_originals")) { Text(stringResource(R.string.review_restore)) }
                     }
                 }
                 item {
                     PruneCard {
-                        Text("Emergency restore script", style = MaterialTheme.typography.titleSmall)
-                        Text("An ADB script that re-enables every disabled or removed system package. Keep a copy on your computer: it works even if Prune or Shizuku are not available.",
+                        Text(stringResource(R.string.emergency_restore), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.emergency_restore_detail),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(10.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OutlinedButton(onClick = { exporter.save("prune-restore.sh", vm.emergencyRestoreScript()) }, modifier = Modifier.weight(1f)) { Text("Save") }
-                            OutlinedButton(onClick = { exporter.share("prune-restore.sh", vm.emergencyRestoreScript()) }, modifier = Modifier.weight(1f)) { Text("Share") }
+                            OutlinedButton(onClick = { exporter.save("prune-restore.sh", vm.emergencyRestoreScript()) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.save)) }
+                            OutlinedButton(onClick = { exporter.share("prune-restore.sh", vm.emergencyRestoreScript()) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.share)) }
                         }
                     }
                 }
                 item {
                     PruneCard {
-                        Text("Export history", style = MaterialTheme.typography.titleSmall)
-                        Text("Every change with its original state, as JSON.", style = MaterialTheme.typography.bodySmall,
+                        Text(stringResource(R.string.export_history), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.every_change_json), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(10.dp))
-                        OutlinedButton(onClick = { exporter.save("prune-history.json", vm.repo.history.exportJson()) }, modifier = Modifier.fillMaxWidth()) { Text("Save history") }
+                        OutlinedButton(onClick = { exporter.save("prune-history.json", vm.repo.history.exportJson()) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.save_history)) }
                     }
                 }
                 item {
@@ -172,11 +174,11 @@ fun BatchScreen(vm: AppViewModel, nav: Nav, id: String) {
     ScreenScaffold(batch.title, nav, "batch", subtitle = formatTime(batch.timestamp),
         bottom = {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (batch.script) OutlinedButton(onClick = { vm.verifyScript(batch) }, modifier = Modifier.weight(1f)) { Text("Check results") }
+                if (batch.script) OutlinedButton(onClick = { vm.verifyScript(batch) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.check_results)) }
                 Button(onClick = { if (vm.undoBatch(batch)) nav.go(Routes.REVIEW) }, enabled = undoable, modifier = Modifier.weight(1f).testTag("undo_batch")) {
                     Icon(Icons.AutoMirrored.Outlined.Undo, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Undo")
+                    Text(stringResource(R.string.undo))
                 }
             }
         }) {
@@ -200,7 +202,7 @@ fun BatchScreen(vm: AppViewModel, nav: Nav, id: String) {
                     if (e.undone) Pill("Undone", MaterialTheme.colorScheme.secondary)
                     else if (e.success == true && e.change.type.reversible) TextButton(onClick = {
                         if (vm.undoEntries(listOf(e), "Undo: ${e.change.label}")) nav.go(Routes.REVIEW)
-                    }) { Text("Undo") }
+                    }) { Text(stringResource(R.string.undo)) }
                 }
                 Spacer(Modifier.height(6.dp))
                 Text("Before: ${e.before ?: "—"}   After: ${e.after ?: "—"}", style = MaterialTheme.typography.bodySmall)
