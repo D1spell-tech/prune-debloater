@@ -158,7 +158,7 @@
     <string name="review_changes">Проверить изменения</string>
     <string name="review_selected">Проверить…</string>
     <string name="no_changes_yet">Изменений пока нет</string>
-    <string name="history_undo">Здесь сохраняются все изменения Prune и состояние до их применения, поэтому каждое изменение можно отменить.</string>
+    <string name="history_undo">Здесь сохраняются все изменения Prune и состояние до их применения, поэтому каждое изменение можно восстановить.</string>
     <string name="system_packages_off">Системные пакеты, отключённые или удалённые для текущего пользователя — Prune или другим инструментом.</string>
     <string name="all_system_on">Все системные пакеты включены</string>
     <string name="nothing_restore">Восстанавливать нечего.</string>
@@ -175,14 +175,14 @@
     <string name="batch">Пакет изменений</string>
     <string name="not_found">Не найдено.</string>
     <string name="check_results">Проверить результат</string>
-    <string name="undo">Отменить</string>
-    <string name="undone">Отменено</string>
+    <string name="undo">Восстановить</string>
+    <string name="undone">Восстановлено</string>
     <string name="before_after">До</string>
     <string name="after">После</string>
     <string name="applying_changes">Применение изменений</string>
     <string name="do_not_close">Не закрывай Prune до завершения операции.</string>
     <string name="finished">Завершено</string>
-    <string name="undo_all">Отменить всё</string>
+    <string name="undo_all">Восстановить всё</string>
     <string name="done">Готово</string>
     <string name="verified_state">Проверено повторным чтением состояния из Android. Запись сохранена в разделе «Восстановление → История».</string>
     <string name="not_applied">Не применено</string>
@@ -342,7 +342,7 @@
     <string name="battery_estimate_detail">Это собственные оценки Android с момента последней полной зарядки. Они приблизительны и доступны не на всех прошивках.</string>
     <string name="compile_detail">Запускается та же задача, которую Android выполняет ночью. Она может занять 5–20 минут и нагреть телефон. Лучше запускать во время зарядки.</string>
     <string name="only_user_apps">Выключено: показываются только установленные тобой приложения и сторонние предустановки.</string>
-    <string name="restore_recovery_warning">Если после изменения телефон работает неправильно, открой Восстановление → История → Отменить. Если телефоном нельзя нормально пользоваться, подключи его к компьютеру и запусти аварийный скрипт восстановления или команду adb shell pm install-existing &lt;package&gt;.</string>
+    <string name="restore_recovery_warning">Если после изменения телефон работает неправильно, открой Восстановление → История → Восстановить. Если телефоном нельзя нормально пользоваться, подключи его к компьютеру и запусти аварийный скрипт восстановления или команду adb shell pm install-existing &lt;package&gt;.</string>
     <string name="what_access_means">Возможности Prune зависят от предоставленного уровня доступа.</string>
     <string name="shizuku_start_detail">Запускается как %1$s.</string>
     <string name="shizuku_start_step">Запусти Shizuku в его приложении (см. шаги ниже). После каждой перезагрузки его нужно запускать снова.</string>
