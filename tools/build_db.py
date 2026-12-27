@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-The Russian overlay is intentionally not rewritten by this script: generate it with\n tools/translate_uad.py and validate it with tools/check_localization.py.\n\n"""Builds Prune's package database assets.
+"""Builds Prune's package database assets.
 
 Inputs
   tools/uad_lists.json   community data from Universal Android Debloater Next Generation (GPL-3.0)
@@ -15,6 +15,9 @@ Outputs (app/src/main/assets/)
 Run from the repository root:  python3 tools/build_db.py
 Update the community data first with: curl -o tools/uad_lists.json \
   https://raw.githubusercontent.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/main/resources/assets/uad_lists.json
+
+The Russian overlay is intentionally not rewritten by this script. Generate it with
+  python tools/translate_uad.py and validate it with tools/check_localization.py.
 """
 import json
 import re
