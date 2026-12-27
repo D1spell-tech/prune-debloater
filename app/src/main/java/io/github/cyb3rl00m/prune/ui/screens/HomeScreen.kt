@@ -127,7 +127,7 @@ fun HomeScreen(vm: AppViewModel, nav: Nav) {
                         "${d.integration.title}: experimental support. Prune has dedicated rules for this brand, but they are not tested on real hardware yet. Review every change."
                     else "${d.brandName}: generic compatibility. Prune uses its generic Android rules and the community database for this brand. Review every change.",
                     BannerKind.WARNING,
-                    action = { androidx.compose.material3.TextButton(onClick = { nav.go(Routes.COMPAT) }) { Text("Compatibility report") } },
+                    action = { androidx.compose.material3.TextButton(onClick = { nav.go(Routes.COMPAT) }) { Text(stringResource(R.string.compatibility_report)) } },
                 )
             }
         }
@@ -151,8 +151,8 @@ fun HomeScreen(vm: AppViewModel, nav: Nav) {
 
         item {
             PruneCard {
-                Text("Debloat progress", style = MaterialTheme.typography.titleMedium)
-                Text("Share of the optional packages at this level that are already off.", style = MaterialTheme.typography.bodySmall,
+                Text(stringResource(R.string.debloat_progress), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.progress_optional_packages), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -171,7 +171,7 @@ fun HomeScreen(vm: AppViewModel, nav: Nav) {
                 Button(onClick = { nav.tab(Routes.DEBLOAT) }, modifier = Modifier.fillMaxWidth().testTag("home_debloat")) {
                     Icon(Icons.Outlined.ContentCut, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Choose a debloat level")
+                    Text(stringResource(R.string.choose_level))
                 }
             }
         }
@@ -253,7 +253,7 @@ fun AccessCard(active: AccessKind, privileged: Boolean, onSetup: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            if (!privileged) OutlinedButton(onClick = onSetup, modifier = Modifier.testTag("setup_access")) { Text("Set up") }
+            if (!privileged) OutlinedButton(onClick = onSetup, modifier = Modifier.testTag("setup_access")) { Text(stringResource(R.string.setup)) }
         }
     }
 }
