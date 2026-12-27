@@ -20,7 +20,7 @@
     <string name="fallback_uninstall">Fallback to uninstall-for-user</string>
     <string name="fallback_uninstall_detail">Some firmwares (One UI, EMUI, MagicOS) refuse to disable some packages. Uninstall them for this user instead (also reversible).</string>
     <string name="skip_recent_apps">Skip recently used apps</string>
-    <string name="skip_recent_apps_detail">Don't pre-select apps opened in the last %1$d days.</string>
+    <string name="skip_recent_apps_detail">Don\'t pre-select apps opened in the last %1$d days.</string>
     <string name="prefer_root">Prefer root over Shizuku</string>
     <string name="prefer_root_detail">Only matters when both are available.</string>
     <string name="about">About</string>
@@ -180,7 +180,7 @@
     <string name="before_after">Before</string>
     <string name="after">After</string>
     <string name="applying_changes">Applying changes</string>
-    <string name="do_not_close">Don't close Prune until it is finished.</string>
+    <string name="do_not_close">Don\'t close Prune until it is finished.</string>
     <string name="finished">Finished</string>
     <string name="undo_all">Undo all</string>
     <string name="done">Done</string>
@@ -208,7 +208,7 @@
     <string name="shizuku_running">Shizuku running</string>
     <string name="prune_authorized">Prune authorized</string>
     <string name="shizuku_old">This Shizuku version is too old. Update Shizuku.</string>
-    <string name="shizuku_denied">Prune was denied in Shizuku, so Shizuku won't ask again. Open Shizuku, go to Authorized applications and turn Prune on.</string>
+    <string name="shizuku_denied">Prune was denied in Shizuku, so Shizuku won\'t ask again. Open Shizuku, go to Authorized applications and turn Prune on.</string>
     <string name="download_shizuku">Download Shizuku from GitHub</string>
     <string name="open_store">Open in my app store</string>
     <string name="open_shizuku">Open Shizuku</string>
@@ -217,7 +217,7 @@
     <string name="test_connection">Test connection</string>
     <string name="developer_options">Open Developer options</string>
     <string name="extra_permissions">Extra permissions</string>
-    <string name="usage_access_detail">Finds apps you don't use, shows screen time and per-app storage. Nothing leaves the phone.</string>
+    <string name="usage_access_detail">Finds apps you don\'t use, shows screen time and per-app storage. Nothing leaves the phone.</string>
     <string name="secure_settings_detail">Lets Prune change animation scales directly.</string>
     <string name="open_usage_settings">Open usage access settings</string>
     <string name="root_access">Root access</string>
@@ -328,7 +328,7 @@
     <string name="contrast_detail">Draws text with an outline for better readability.</string>
     <string name="contrast_on">High contrast text on</string>
     <string name="contrast_off">High contrast text off</string>
-    <string name="need_usage_unused">Usage access is needed to know which apps you don't use.</string>
+    <string name="need_usage_unused">Usage access is needed to know which apps you don\'t use.</string>
     <string name="background_change_needs_shizuku">Changing background access needs Shizuku or root. You can also set each app to "Restricted" in Settings → Apps → app → Battery.</string>
     <string name="remove_battery_exemptions">Remove battery exemptions</string>
     <string name="system_exemptions">Exempted by the system (%1$d)</string>
@@ -339,7 +339,7 @@
     <string name="need_usage_storage">Usage access is needed to read app sizes.</string>
     <string name="need_usage_screen_time">Usage access is needed for screen time.</string>
     <string name="battery_estimate_note">Battery estimates need Shizuku or root (they come from dumpsys batterystats).</string>
-    <string name="battery_estimate_detail">Battery figures are Android's own estimate since the last full charge. They are approximate and not available on every firmware.</string>
+    <string name="battery_estimate_detail">Battery figures are Android\'s own estimate since the last full charge. They are approximate and not available on every firmware.</string>
     <string name="compile_detail">Runs the same job Android runs overnight. It can take 5–20 minutes and the phone may get warm. Best done while charging.</string>
     <string name="only_user_apps">Off: only apps you installed and third-party preloads.</string>
     <string name="restore_recovery_warning">If the phone misbehaves after a change: open Restore → History → Undo. If the phone cannot be used normally, connect it to a computer and run the emergency restore script, or run: adb shell pm install-existing &lt;package&gt;</string>
@@ -350,7 +350,7 @@
     <string name="start_shizuku_phone">Start Shizuku on %1$s (no computer needed)</string>
     <string name="step_wifi_debug">Connect to Wi-Fi. In Developer options turn on Wireless debugging (Android 11+; on older versions use the computer method below).</string>
     <string name="step_open_pairing">Open Shizuku → Start via Wireless debugging → Pairing. Shizuku shows a notification.</string>
-    <string name="step_pair_code">In Wireless debugging, tap Pair device with pairing code. Type the code into Shizuku's notification.</string>
+    <string name="step_pair_code">In Wireless debugging, tap Pair device with pairing code. Type the code into Shizuku\'s notification.</string>
     <string name="step_start_service">In Shizuku tap Start. Then come back here and tap Authorize Prune, then Allow.</string>
     <string name="step_restart">Shizuku stops when the phone reboots or Wi-Fi changes. Open Shizuku and tap Start again (pairing is remembered, no new code needed).</string>
     <string name="step_pairing_fails">Pairing keeps failing? Keep the Wireless debugging screen open in split screen or a pop-up window while you type the code: some phones cancel pairing when you leave that screen.</string>
@@ -391,11 +391,11 @@
     <string name="level_detail_balanced_1">Everything in Minimal</string>
     <string name="level_detail_balanced_2">Removes diagnostics and data-collection services that run in the background</string>
     <string name="level_detail_balanced_3">Removes optional manufacturer apps (game launchers, email, data-transfer helpers...)</string>
-    <string name="level_detail_balanced_4">Optional: removes Google apps you don't need</string>
-    <string name="level_detail_balanced_5">Optional: restricts background activity of apps you haven't used for 30 days</string>
+    <string name="level_detail_balanced_4">Optional: removes Google apps you don\'t need</string>
+    <string name="level_detail_balanced_5">Optional: restricts background activity of apps you haven\'t used for 30 days</string>
     <string name="level_detail_aggressive_1">Everything in Balanced, Google apps included by default</string>
     <string name="level_detail_aggressive_2">Removes more manufacturer components and optional system parts</string>
-    <string name="level_detail_aggressive_3">Removes the parts of ecosystem features you say you don't use</string>
+    <string name="level_detail_aggressive_3">Removes the parts of ecosystem features you say you don\'t use</string>
     <string name="level_detail_aggressive_4">Expect to lose features: read every warning in the review</string>
     <string name="level_detail_custom_1">Lists every changeable package with its risk</string>
     <string name="level_detail_custom_2">Starts from the Aggressive selection: you add or remove items one by one</string>
@@ -429,9 +429,9 @@
     <string name="permission_nearby_wifi">nearby Wi-Fi devices</string>
     <string name="permission_notifications">notifications</string>
     <string name="compat_experimental_meaning">Dedicated rules and known firmware limitations are built in, tested only with simulated devices. Expect surprises: review every change.</string>
-    <string name="compat_partial_meaning">Dedicated rules exist and the debloat engine is tested on stock Android, but not on this brand's hardware yet.</string>
+    <string name="compat_partial_meaning">Dedicated rules exist and the debloat engine is tested on stock Android, but not on this brand\'s hardware yet.</string>
     <string name="compat_generic_meaning">No dedicated integration. The generic Android rules and the community database are used.</string>
-    <string name="compat_tested_meaning">Prune's automated tests run in this environment.</string>
+    <string name="compat_tested_meaning">Prune\'s automated tests run in this environment.</string>
     <string name="compat_unsupported_meaning">Prune cannot work here.</string>
     <string name="xiaomi_setup_step_1">Settings → About phone → tap OS version (HyperOS) or MIUI version 7 times.</string>
     <string name="xiaomi_setup_step_2">Developer options are in Settings → Additional settings.</string>
@@ -480,7 +480,7 @@
     <string name="high_risk_confirmation">I understand that %1$d high-risk or unknown changes can break features of this phone, and that I can undo them in Restore.</string>
     <string name="open_shizuku_allow">Open Shizuku to allow Prune</string>
     <string name="shizuku_grant_both">Grant both with %1$s</string>
-    <string name="community_description_attribution">Package descriptions come from the Universal Android Debloater Next Generation community list (GPL-3.0). Prune's own safety rules always override it.</string>
+    <string name="community_description_attribution">Package descriptions come from the Universal Android Debloater Next Generation community list (GPL-3.0). Prune\'s own safety rules always override it.</string>
     <string name="compatibility_levels_banner">Compatibility levels: Fully tested · Partially tested · Experimental · Generic · Unsupported. Prune never calls a device fully supported unless its automated tests ran on it. Share this report when you open an issue on GitHub.</string>
     <string name="duplicate_apps_help">Phones often ship a manufacturer app and a Google app for the same job. Keep the one you use; the others can usually be disabled. Prune never selects them automatically.</string>
     <string name="reading_short">Reading…</string>
