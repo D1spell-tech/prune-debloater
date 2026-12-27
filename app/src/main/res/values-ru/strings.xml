@@ -562,4 +562,18 @@ adb shell pm enable %1$s
     </plurals>
     <string name="access_limited_detail">Prune может сканировать приложения и показывать их описание. Для изменения системных приложений настрой Shizuku — root не требуется.</string>
     <string name="requires_format">Требуется: %1$s</string>
+    <string name="packages_progress_format">%1$d из %2$d пакетов (%3$d%%)</string>
+    <string name="last_opened_format">Последний запуск: %1$s</string>
+    <plurals name="duplicate_app_types">
+        <item quantity="one">%1$d тип приложения установлен более одного раза</item>
+        <item quantity="few">%1$d типа приложений установлено более одного раза</item>
+        <item quantity="many">%1$d типов приложений установлено более одного раза</item>
+        <item quantity="other">%1$d типа приложений установлено более одного раза</item>
+    </plurals>
+    <plurals name="review_changes_button">
+        <item quantity="one">Проверить %1$d изменение</item>
+        <item quantity="few">Проверить %1$d изменения</item>
+        <item quantity="many">Проверить %1$d изменений</item>
+        <item quantity="other">Проверить %1$d изменения</item>
+    </plurals>
 </resources>
