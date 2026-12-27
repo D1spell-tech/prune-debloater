@@ -238,10 +238,12 @@ fun AppDetailScreen(vm: AppViewModel, nav: Nav, pkg: String) {
         if (app.facts.isSystem || c.source == Source.PRELOAD) {
             item { SectionHeader("How to bring it back") }
             item {
-                val recoveryText = if (c.recoveryUsesSystemTemplate) {
-                    stringResource(R.string.recovery_system_instructions, app.packageName)
-                } else {
-                    stringResource(R.string.recovery_user_instructions).takeIf { c.recovery.isNotBlank() } ?: c.recovery
+                val recoveryText = when {
+                    c.recoveryUsesSystemTemplate ->
+                        stringResource(R.string.recovery_system_instructions, app.packageName)
+                    c.recoveryUsesUserTemplate ->
+                        stringResource(R.string.recovery_user_instructions)
+                    else -> c.recovery
                 }
                 PruneCard { Text(recoveryText, style = MaterialTheme.typography.bodySmall) }
             }
