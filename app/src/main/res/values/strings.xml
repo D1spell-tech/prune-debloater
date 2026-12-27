@@ -558,4 +558,14 @@ A factory reset also brings it back.</string>
     </plurals>
     <string name="access_limited_detail">Prune can scan and explain everything. To change system packages, set up Shizuku (no root needed).</string>
     <string name="requires_format">Requires: %1$s</string>
+    <string name="packages_progress_format">%1$d of %2$d packages (%3$d%%)</string>
+    <string name="last_opened_format">Last opened %1$s</string>
+    <plurals name="duplicate_app_types">
+        <item quantity="one">%1$d app type installed more than once</item>
+        <item quantity="other">%1$d app types installed more than once</item>
+    </plurals>
+    <plurals name="review_changes_button">
+        <item quantity="one">Review %1$d change</item>
+        <item quantity="other">Review %1$d changes</item>
+    </plurals>
 </resources>
