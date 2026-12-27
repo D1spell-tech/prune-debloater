@@ -35,6 +35,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import io.github.cyb3rl00m.prune.ui.localization.Text
+import io.github.cyb3rl00m.prune.ui.localization.localizedTitle
+import io.github.cyb3rl00m.prune.ui.localization.localizedWhy
+import io.github.cyb3rl00m.prune.ui.localization.localizedRequirement
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,9 +50,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.cyb3rl00m.prune.R
 import io.github.cyb3rl00m.prune.core.model.AppPackage
 import io.github.cyb3rl00m.prune.core.optimize.OptimizationSection
 import io.github.cyb3rl00m.prune.core.plan.Executor
@@ -94,8 +99,8 @@ fun OptimizeScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav) {
                         Icon(iconOf(s), null, tint = MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Text(s.title, style = MaterialTheme.typography.titleSmall)
-                            Text(s.requirement, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(s.localizedTitle(), style = MaterialTheme.typography.titleSmall)
+                            Text(s.localizedRequirement(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -120,7 +125,7 @@ fun OptimizeSectionScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav, se
 
     fun review(title: String, changes: List<PlannedChange>) {
         if (changes.isEmpty()) return
-        vm.review(Plan(title, section.title, changes))
+        vm.review(Plan(title, section.localizedTitle(), changes))
         nav.go(Routes.REVIEW)
     }
 
@@ -131,12 +136,12 @@ fun OptimizeSectionScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav, se
         context.startActivity(intent)
     }
 
-    ScreenScaffold(section.title, nav, "section_${section.name}") {
+    ScreenScaffold(section.localizedTitle(), nav, "section_${section.name}") {
         item {
             PruneCard {
                 Text("Why this works", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(4.dp))
-                Text(section.why, style = MaterialTheme.typography.bodyMedium)
+                Text(section.localizedWhy(), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(8.dp))
                 Pill("Requires: ${section.requirement}", MaterialTheme.colorScheme.secondary)
             }
@@ -314,7 +319,7 @@ fun OptimizeSectionScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav, se
                         PackageRow(r.app, showStatus = false, onClick = { nav.go(Routes.app(r.app.packageName)) },
                             subtitle = listOfNotNull(
                                 r.batteryMah?.let { String.format(java.util.Locale.US, "%.1f mAh", it) },
-                                if (r.foregroundMs7d > 0) "${formatDuration(r.foregroundMs7d)} on screen (7 days)" else null,
+                                if (r.foregroundMs7d > 0) stringResource(R.string.foreground_time_7_days, formatDuration(r.foregroundMs7d)) else null,
                             ).joinToString(" · ").ifEmpty { r.app.packageName })
                     }
                 }
