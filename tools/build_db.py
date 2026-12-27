@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds Prune's package database assets.
+The Russian overlay is intentionally not rewritten by this script: generate it with\n tools/translate_uad.py and validate it with tools/check_localization.py.\n\n"""Builds Prune's package database assets.
 
 Inputs
   tools/uad_lists.json   community data from Universal Android Debloater Next Generation (GPL-3.0)
@@ -8,6 +8,7 @@ Inputs
 
 Outputs (app/src/main/assets/)
   packages_uad.json      manufacturer, Google, AOSP, carrier and common preload entries, compact keys
+  packages_uad_ru.json   optional Russian descriptions, maintained separately from upstream data
   rules/*.json           validated copies of the rule files
   rules/index.json       list of rule files, core first
 
