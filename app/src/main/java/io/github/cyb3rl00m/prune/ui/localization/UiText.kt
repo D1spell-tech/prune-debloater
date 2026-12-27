@@ -62,30 +62,30 @@ fun OptimizationSection.localizedRequirement(): String = stringResource(requirem
 
 /** Labels returned by Android's package-category queries, mapped by stable category name. */
 @Composable
-fun localizedDuplicateCategory(name: String): String = stringResource(
-    when (name) {
-        "Browsers" -> R.string.duplicate_browsers
-        "Galleries" -> R.string.duplicate_galleries
-        "Music players" -> R.string.duplicate_music_players
-        "Calculators" -> R.string.duplicate_calculators
-        "Calendars" -> R.string.duplicate_calendars
-        "Email apps" -> R.string.duplicate_email_apps
-        "Messaging (SMS) apps" -> R.string.duplicate_messaging_apps
-        "Contacts apps" -> R.string.duplicate_contacts_apps
-        "Maps" -> R.string.duplicate_maps
-        "File managers" -> R.string.duplicate_file_managers
-        "App stores" -> R.string.duplicate_app_stores
-        "Video players" -> R.string.duplicate_video_players
-        "Cameras" -> R.string.duplicate_cameras
-        "Keyboards" -> R.string.duplicate_keyboards
-        else -> return name
+fun localizedDuplicateCategory(name: String): String {
+    return when (name) {
+        "Browsers" -> stringResource(R.string.duplicate_browsers)
+        "Galleries" -> stringResource(R.string.duplicate_galleries)
+        "Music players" -> stringResource(R.string.duplicate_music_players)
+        "Calculators" -> stringResource(R.string.duplicate_calculators)
+        "Calendars" -> stringResource(R.string.duplicate_calendars)
+        "Email apps" -> stringResource(R.string.duplicate_email_apps)
+        "Messaging (SMS) apps" -> stringResource(R.string.duplicate_messaging_apps)
+        "Contacts apps" -> stringResource(R.string.duplicate_contacts_apps)
+        "Maps" -> stringResource(R.string.duplicate_maps)
+        "File managers" -> stringResource(R.string.duplicate_file_managers)
+        "App stores" -> stringResource(R.string.duplicate_app_stores)
+        "Video players" -> stringResource(R.string.duplicate_video_players)
+        "Cameras" -> stringResource(R.string.duplicate_cameras)
+        "Keyboards" -> stringResource(R.string.duplicate_keyboards)
+        else -> name
     }
-)
+}
 
 /** Permission labels from Android's permission inventory, resolved as complete phrases. */
 @Composable
-fun localizedPermissionLabel(label: String): String = stringResource(
-    when (label) {
+fun localizedPermissionLabel(label: String): String {
+    return when (label) {
         "precise location" -> R.string.permission_precise_location
         "approximate location" -> R.string.permission_approx_location
         "background location" -> R.string.permission_background_location
@@ -111,4 +111,4 @@ fun localizedPermissionLabel(label: String): String = stringResource(
         "notifications" -> R.string.permission_notifications
         else -> return label
     }
-)
+}
