@@ -216,7 +216,7 @@ fun OptimizeSectionScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav, se
                 }
                 if (list != null) {
                     if (list.isEmpty() && !loading && scan.usage.isNotEmpty()) item { PruneCard { Text(stringResource(R.string.no_unused_apps)) } }
-                    selectableList(list, selection.value, { selection.value = it }, subtitle = { "Last opened ${daysAgo(it.lastUsed)}" }) { ids ->
+                    selectableList(list, selection.value, { selection.value = it }, subtitle = { stringResource(R.string.last_opened_format, daysAgo(it.lastUsed)) }) { ids ->
                         review("Restrict background activity", list.filter { it.packageName in ids }.map { vm.repo.optimizer.backgroundChange(it, true) })
                     }
                 }
@@ -346,7 +346,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.selectableList(
     apps: List<AppPackage>,
     selected: Set<String>,
     onSelect: (Set<String>) -> Unit,
-    subtitle: (AppPackage) -> String = { it.packageName },
+    subtitle: @Composable (AppPackage) -> String = { it.packageName },
     onOpen: ((AppPackage) -> Unit)? = null,
     onReview: (Set<String>) -> Unit,
 ) {
