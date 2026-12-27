@@ -122,11 +122,12 @@ fun OptimizeSectionScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav, se
     val includeSystem = settings.showSystemInOptimizer
     LaunchedEffect(section, scan.lastScan, access.privileged, includeSystem) { ovm.load(section, includeSystem) }
     val loading = section in state.loading
+    val sectionTitle = section.localizedTitle()
     val selection = remember(section) { mutableStateOf(setOf<String>()) }
 
     fun review(title: String, changes: List<PlannedChange>) {
         if (changes.isEmpty()) return
-        vm.review(Plan(title, section.localizedTitle(), changes))
+        vm.review(Plan(title, sectionTitle, changes))
         nav.go(Routes.REVIEW)
     }
 
@@ -137,7 +138,7 @@ fun OptimizeSectionScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav, se
         context.startActivity(intent)
     }
 
-    ScreenScaffold(section.localizedTitle(), nav, "section_${section.name}") {
+    ScreenScaffold(sectionTitle, nav, "section_${section.name}") {
         item {
             PruneCard {
                 Text(stringResource(R.string.why_works), style = MaterialTheme.typography.titleSmall)
