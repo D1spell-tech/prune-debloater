@@ -40,9 +40,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.cyb3rl00m.prune.R
 import io.github.cyb3rl00m.prune.core.model.PackageStatus
+import io.github.cyb3rl00m.prune.core.optimize.RecommendationKind
+import io.github.cyb3rl00m.prune.ui.localization.localizedDuplicateCategory
 import io.github.cyb3rl00m.prune.core.plan.DebloatLevel
 import io.github.cyb3rl00m.prune.core.plan.PlanBuilder
 import io.github.cyb3rl00m.prune.core.shell.AccessKind
@@ -178,7 +183,8 @@ fun HomeScreen(vm: AppViewModel, nav: Nav) {
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text("${scan.duplicates.size} app types installed more than once", style = MaterialTheme.typography.titleSmall)
-                        Text(scan.duplicates.take(3).joinToString { it.name } + if (scan.duplicates.size > 3) "…" else "",
+                        Text(scan.duplicates.take(3).map { localizedDuplicateCategory(it.name) }.joinToString() +
+                            if (scan.duplicates.size > 3) "…" else "",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -197,8 +203,25 @@ fun HomeScreen(vm: AppViewModel, nav: Nav) {
                         Icon(Icons.Outlined.TipsAndUpdates, null, tint = MaterialTheme.colorScheme.tertiary)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Text(r.title, style = MaterialTheme.typography.titleSmall)
-                            Text(r.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            val recommendationTitle = when (r.kind) {
+                                RecommendationKind.ANIMATIONS -> stringResource(R.string.recommend_animations_title)
+                                RecommendationKind.USAGE_ACCESS -> stringResource(R.string.recommend_usage_title)
+                                RecommendationKind.UNUSED_APPS -> pluralStringResource(
+                                    R.plurals.unused_apps_30_days, r.count, r.count)
+                                RecommendationKind.BATTERY_EXEMPTIONS -> pluralStringResource(
+                                    R.plurals.apps_ignore_battery, r.count, r.count)
+                            }
+                            val recommendationDetail = when (r.kind) {
+                                RecommendationKind.ANIMATIONS -> stringResource(
+                                    if (r.needsPrivilegedAccess) R.string.recommend_animations_access
+                                    else R.string.recommend_animations_one_tap)
+                                RecommendationKind.USAGE_ACCESS -> stringResource(R.string.recommend_usage_detail)
+                                RecommendationKind.UNUSED_APPS -> stringResource(R.string.recommend_unused_detail)
+                                RecommendationKind.BATTERY_EXEMPTIONS -> stringResource(R.string.recommend_battery_detail)
+                            }
+                            Text(recommendationTitle, style = MaterialTheme.typography.titleSmall)
+                            Text(recommendationDetail, style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -225,8 +248,8 @@ fun AccessCard(active: AccessKind, privileged: Boolean, onSetup: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(if (privileged) "Access: ${active.label}" else "Limited access", style = MaterialTheme.typography.titleSmall)
                 Text(
-                    if (privileged) "Prune can disable, remove and restore system packages."
-                    else "Prune can scan and explain everything. To change system packages, set up Shizuku (no root needed).",
+                    if (privileged) stringResource(R.string.access_can_change)
+                    else stringResource(R.string.access_limited_detail),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
