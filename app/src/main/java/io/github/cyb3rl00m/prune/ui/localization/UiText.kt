@@ -1,0 +1,83 @@
+package io.github.cyb3rl00m.prune.ui.localization
+
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import io.github.cyb3rl00m.prune.R
+import io.github.cyb3rl00m.prune.core.optimize.OptimizationSection
+
+/**
+ * Resource-backed labels for values that belong to the domain model.
+ *
+ * Keep UI wording out of the optimizer and classifier. The model exposes stable enum values;
+ * this file resolves them into the active Android locale.
+ */
+@StringRes
+private fun OptimizationSection.titleRes(): Int = when (this) {
+    OptimizationSection.ANIMATIONS -> R.string.opt_animations_title
+    OptimizationSection.DISPLAY -> R.string.opt_display_title
+    OptimizationSection.BACKGROUND -> R.string.opt_background_title
+    OptimizationSection.BATTERY_EXEMPTIONS -> R.string.opt_battery_title
+    OptimizationSection.PERMISSIONS -> R.string.opt_permissions_title
+    OptimizationSection.NOTIFICATIONS -> R.string.opt_notifications_title
+    OptimizationSection.STORAGE -> R.string.opt_storage_title
+    OptimizationSection.RESOURCES -> R.string.opt_resources_title
+    OptimizationSection.COMPILATION -> R.string.opt_compilation_title
+}
+
+@StringRes
+private fun OptimizationSection.whyRes(): Int = when (this) {
+    OptimizationSection.ANIMATIONS -> R.string.opt_animations_why
+    OptimizationSection.DISPLAY -> R.string.opt_display_why
+    OptimizationSection.BACKGROUND -> R.string.opt_background_why
+    OptimizationSection.BATTERY_EXEMPTIONS -> R.string.opt_battery_why
+    OptimizationSection.PERMISSIONS -> R.string.opt_permissions_why
+    OptimizationSection.NOTIFICATIONS -> R.string.opt_notifications_why
+    OptimizationSection.STORAGE -> R.string.opt_storage_why
+    OptimizationSection.RESOURCES -> R.string.opt_resources_why
+    OptimizationSection.COMPILATION -> R.string.opt_compilation_why
+}
+
+@StringRes
+private fun OptimizationSection.requirementRes(): Int = when (this) {
+    OptimizationSection.ANIMATIONS -> R.string.opt_animations_requirement
+    OptimizationSection.DISPLAY -> R.string.opt_display_requirement
+    OptimizationSection.BACKGROUND -> R.string.opt_background_requirement
+    OptimizationSection.BATTERY_EXEMPTIONS -> R.string.opt_battery_requirement
+    OptimizationSection.PERMISSIONS -> R.string.opt_permissions_requirement
+    OptimizationSection.NOTIFICATIONS -> R.string.opt_notifications_requirement
+    OptimizationSection.STORAGE -> R.string.opt_storage_requirement
+    OptimizationSection.RESOURCES -> R.string.opt_resources_requirement
+    OptimizationSection.COMPILATION -> R.string.opt_compilation_requirement
+}
+
+@Composable
+fun OptimizationSection.localizedTitle(): String = stringResource(titleRes())
+
+@Composable
+fun OptimizationSection.localizedWhy(): String = stringResource(whyRes())
+
+@Composable
+fun OptimizationSection.localizedRequirement(): String = stringResource(requirementRes())
+
+/** Labels returned by Android's package-category queries, mapped by stable category name. */
+@Composable
+fun localizedDuplicateCategory(name: String): String = stringResource(
+    when (name) {
+        "Browsers" -> R.string.duplicate_browsers
+        "Galleries" -> R.string.duplicate_galleries
+        "Music players" -> R.string.duplicate_music_players
+        "Calculators" -> R.string.duplicate_calculators
+        "Calendars" -> R.string.duplicate_calendars
+        "Email apps" -> R.string.duplicate_email_apps
+        "Messaging (SMS) apps" -> R.string.duplicate_messaging_apps
+        "Contacts apps" -> R.string.duplicate_contacts_apps
+        "Maps" -> R.string.duplicate_maps
+        "File managers" -> R.string.duplicate_file_managers
+        "App stores" -> R.string.duplicate_app_stores
+        "Video players" -> R.string.duplicate_video_players
+        "Cameras" -> R.string.duplicate_cameras
+        "Keyboards" -> R.string.duplicate_keyboards
+        else -> return name
+    }
+)
