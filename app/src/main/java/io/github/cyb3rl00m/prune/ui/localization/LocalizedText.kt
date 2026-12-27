@@ -3,6 +3,7 @@ package io.github.cyb3rl00m.prune.ui.localization
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text as MaterialText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -454,7 +455,17 @@ private val russianStrings = mapOf(
 @Composable
 private fun translated(text: String): String {
     val context = LocalContext.current
-    val isRussian = context.resources.configuration.locales[0]?.language == "ru"
+    val language = context.resources.configuration.locales[0]?.language.orEmpty()
+    return remember(text, language) {
+        translateText(text, context, language == "ru")
+    }
+}
+
+private fun translateText(
+    text: String,
+    context: android.content.Context,
+    isRussian: Boolean,
+): String {
     if (!isRussian) return text
 
     val allUppercase = text.any { it.isLetter() } && text == text.uppercase(Locale.ROOT)
@@ -474,77 +485,83 @@ private fun translated(text: String): String {
         } else text
     }
     return if (allUppercase && value != text) value.uppercase(Locale.ROOT) else value
+
+}
+private val dynamicRegexCache = mutableMapOf<String, Regex>()
+
+private fun cachedRegex(pattern: String): Regex = synchronized(dynamicRegexCache) {
+    dynamicRegexCache.getOrPut(pattern) { Regex(pattern) }
 }
 
 private fun translateDynamic(text: String, context: android.content.Context): String {
-    Regex("^(.+): experimental support\\. Prune has dedicated rules for this brand, but they are not tested on real hardware yet\\. Review every change\\.$")
+    cachedRegex("^(.+): experimental support\\. Prune has dedicated rules for this brand, but they are not tested on real hardware yet\\. Review every change\\.$")
         .matchEntire(text)?.let { return context.getString(R.string.home_experimental_notice, it.groupValues[1]) }
-    Regex("^(.+): generic compatibility\\. Prune uses its generic Android rules and the community database for this brand\\. Review every change\\.$")
+    cachedRegex("^(.+): generic compatibility\\. Prune uses its generic Android rules and the community database for this brand\\. Review every change\\.$")
         .matchEntire(text)?.let { return context.getString(R.string.home_generic_notice, it.groupValues[1]) }
-    Regex("^Review (\\d+) changes?$").matchEntire(text)?.let {
+    cachedRegex("^Review (\\d+) changes?$").matchEntire(text)?.let {
         return "Проверить изменения (" + it.groupValues[1] + ")"
     }
-    Regex("^(\\d+) selected$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) selected$").matchEntire(text)?.let {
         return "Выбрано: " + it.groupValues[1]
     }
-    Regex("^Selected \\((\\d+)\\)$").matchEntire(text)?.let {
+    cachedRegex("^Selected \\((\\d+)\\)$").matchEntire(text)?.let {
         return "Выбрано (" + it.groupValues[1] + ")"
     }
-    Regex("^Not pre-selected \\((\\d+)\\)$").matchEntire(text)?.let {
+    cachedRegex("^Not pre-selected \\((\\d+)\\)$").matchEntire(text)?.let {
         return "Не выбрано заранее (" + it.groupValues[1] + ")"
     }
-    Regex("^Kept because of your answers \\((\\d+)\\)$").matchEntire(text)?.let {
+    cachedRegex("^Kept because of your answers \\((\\d+)\\)$").matchEntire(text)?.let {
         return "Сохранено по твоим ответам (" + it.groupValues[1] + ")"
     }
-    Regex("^Exempt apps you can change \\((\\d+)\\)$").matchEntire(text)?.let {
+    cachedRegex("^Exempt apps you can change \\((\\d+)\\)$").matchEntire(text)?.let {
         return "Приложения с изменяемыми исключениями (" + it.groupValues[1] + ")"
     }
-    Regex("^Exempted by the system \\((\\d+)\\)$").matchEntire(text)?.let {
+    cachedRegex("^Exempted by the system \\((\\d+)\\)$").matchEntire(text)?.let {
         return "Исключения, установленные системой (" + it.groupValues[1] + ")"
     }
-    Regex("^(\\d+) of (\\d+) packages$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) of (\\d+) packages$").matchEntire(text)?.let {
         return "${it.groupValues[1]} из ${it.groupValues[2]} пакетов"
     }
-    Regex("^(\\d+) of (\\d+) packages \\((\\d+) %\\)$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) of (\\d+) packages \\((\\d+) %\\)$").matchEntire(text)?.let {
         return "${it.groupValues[1]} из ${it.groupValues[2]} пакетов (${it.groupValues[3]}%)"
     }
-    Regex("^Apply (\\d+) changes? via (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Apply (\\d+) changes? via (.+)$").matchEntire(text)?.let {
         return "Применить ${it.groupValues[1]} изменений через ${it.groupValues[2]}"
     }
-    Regex("^Scan failed: (.*)$").matchEntire(text)?.let {
+    cachedRegex("^Scan failed: (.*)$").matchEntire(text)?.let {
         return "Ошибка сканирования: ${it.groupValues[1]}"
     }
-    Regex("^Last opened (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Last opened (.+)$").matchEntire(text)?.let {
         return "Последний запуск: " + translateDynamic(it.groupValues[1], context)
     }
     if (text == "today") return "сегодня"
     if (text == "yesterday") return "вчера"
     if (text == "never (in the last 90 days)") return "никогда (за последние 90 дней)"
-    Regex("^(\\d+) days ago$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) days ago$").matchEntire(text)?.let {
         return it.groupValues[1] + " дн. назад"
     }
-    Regex("^(\\d+) min$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) min$").matchEntire(text)?.let {
         return it.groupValues[1] + " мин"
     }
-    Regex("^(\\d+) h (\\d+) min$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) h (\\d+) min$").matchEntire(text)?.let {
         return it.groupValues[1] + " ч " + it.groupValues[2] + " мин"
     }
-    Regex("^On this device: (\\d+) succeeded, (\\d+) failed$").matchEntire(text)?.let {
+    cachedRegex("^On this device: (\\d+) succeeded, (\\d+) failed$").matchEntire(text)?.let {
         return "На этом устройстве: успешно — ${it.groupValues[1]}, ошибок — ${it.groupValues[2]}"
     }
-    Regex("^Always (\\d+) Hz$").matchEntire(text)?.let {
+    cachedRegex("^Always (\\d+) Hz$").matchEntire(text)?.let {
         return "Всегда ${it.groupValues[1]} Гц"
     }
-    Regex("^Refresh rate: (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Refresh rate: (.+)$").matchEntire(text)?.let {
         return "Частота обновления: ${it.groupValues[1]}"
     }
-    Regex("^Animation speed (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Animation speed (.+)$").matchEntire(text)?.let {
         return "Скорость анимации: ${it.groupValues[1]}"
     }
-    Regex("^Requires: (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Requires: (.+)$").matchEntire(text)?.let {
         return "Требуется: ${it.groupValues[1]}"
     }
-    Regex("^(.+) \\((\\d+)\\)$").matchEntire(text)?.let {
+    cachedRegex("^(.+) \\((\\d+)\\)$").matchEntire(text)?.let {
         val rawLabel = it.groupValues[1]
         val normalized = rawLabel.lowercase(Locale.ROOT).replaceFirstChar { ch -> ch.titlecase(Locale.ROOT) }
         val id = russianStrings[rawLabel] ?: russianStrings[normalized]
@@ -553,43 +570,43 @@ private fun translateDynamic(text: String, context: android.content.Context): St
             return "$label (${it.groupValues[2]})"
         }
     }
-    Regex("^(\\d+) packages selected$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) packages selected$").matchEntire(text)?.let {
         return "${it.groupValues[1]} приложений выбрано"
     }
-    Regex("^(\\d+) changes?$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) changes?$").matchEntire(text)?.let {
         return "Изменений: ${it.groupValues[1]}"
     }
-    Regex("^(\\d+) (high risk|low risk|moderate|unknown|safe|protected)$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) (high risk|low risk|moderate|unknown|safe|protected)$").matchEntire(text)?.let {
         val risk = it.groupValues[2].replaceFirstChar { ch -> ch.titlecase(Locale.ROOT) }
         val id = russianStrings[risk]
         val label = id?.let { resource -> runCatching { context.getString(resource) }.getOrNull() }
         if (label != null) return "${it.groupValues[1]} ${label.lowercase(Locale.ROOT)}"
     }
-    Regex("^On this device \\((\\d+)\\)$").matchEntire(text)?.let {
+    cachedRegex("^On this device \\((\\d+)\\)$").matchEntire(text)?.let {
         return context.getString(R.string.on_this_device) + " (${it.groupValues[1]})"
     }
-    Regex("^Access: (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Access: (.+)$").matchEntire(text)?.let {
         return "Доступ: ${it.groupValues[1]}"
     }
-    Regex("^You use (.+)$").matchEntire(text)?.let {
+    cachedRegex("^You use (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.plan_you_use, it.groupValues[1])
     }
-    Regex("^You opened it in the last (\\d+) days$").matchEntire(text)?.let {
+    cachedRegex("^You opened it in the last (\\d+) days$").matchEntire(text)?.let {
         return context.getString(R.string.plan_opened_recently, it.groupValues[1].toInt())
     }
-    Regex("^Level (\\d+) and above$").matchEntire(text)?.let {
+    cachedRegex("^Level (\\d+) and above$").matchEntire(text)?.let {
         return context.getString(R.string.plan_level_above, it.groupValues[1].toInt())
     }
-    Regex("^Other (.+) on this phone$").matchEntire(text)?.let {
+    cachedRegex("^Other (.+) on this phone$").matchEntire(text)?.let {
         return context.getString(R.string.plan_same_job, it.groupValues[1])
     }
-    Regex("^Start Shizuku on (.+) \\(no computer needed\\)$").matchEntire(text)?.let {
+    cachedRegex("^Start Shizuku on (.+) \\(no computer needed\\)$").matchEntire(text)?.let {
         return context.getString(R.string.start_shizuku_phone, it.groupValues[1])
     }
-    Regex("^Community rating \\(UAD-ng\\): (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Community rating \\(UAD-ng\\): (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.plan_community_rating, it.groupValues[1])
     }
-    Regex("^(.+) — (.+)$").matchEntire(text)?.let {
+    cachedRegex("^(.+) — (.+)$").matchEntire(text)?.let {
         fun localize(part: String): String {
             val normalized = part.lowercase(Locale.ROOT).replaceFirstChar { ch -> ch.titlecase(Locale.ROOT) }
             val id = russianStrings[part] ?: russianStrings[normalized] ?: return part
@@ -597,58 +614,58 @@ private fun translateDynamic(text: String, context: android.content.Context): St
         }
         return localize(it.groupValues[1]) + " — " + localize(it.groupValues[2])
     }
-    Regex("^(.+) · requires (.+)$").matchEntire(text)?.let {
+    cachedRegex("^(.+) · requires (.+)$").matchEntire(text)?.let {
         fun localize(part: String): String {
             val id = russianStrings[part] ?: return part
             return runCatching { context.getString(id) }.getOrDefault(part)
         }
         return localize(it.groupValues[1]) + " · требуется " + localize(it.groupValues[2])
     }
-    Regex("^Screen supports: (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Screen supports: (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.screen_refresh_supports, it.groupValues[1])
     }
-    Regex("^Not applied \\((\\d+)\\)$").matchEntire(text)?.let {
+    cachedRegex("^Not applied \\((\\d+)\\)$").matchEntire(text)?.let {
         return "Не применено (${it.groupValues[1]})"
     }
-    Regex("^(\\d+) of (\\d+)$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) of (\\d+)$").matchEntire(text)?.let {
         return "${it.groupValues[1]} из ${it.groupValues[2]}"
     }
-    Regex("^(\\d+) app types installed more than once$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) app types installed more than once$").matchEntire(text)?.let {
         return "${it.groupValues[1]} типов приложений установлено более одного раза"
     }
-    Regex("^(.+) applied$").matchEntire(text)?.let {
+    cachedRegex("^(.+) applied$").matchEntire(text)?.let {
         return "Применено: ${it.groupValues[1]}"
     }
-    Regex("^(.+) failed$").matchEntire(text)?.let {
+    cachedRegex("^(.+) failed$").matchEntire(text)?.let {
         return "Ошибок: ${it.groupValues[1]}"
     }
-    Regex("^(.+) to check$").matchEntire(text)?.let {
+    cachedRegex("^(.+) to check$").matchEntire(text)?.let {
         return "Требуют проверки: ${it.groupValues[1]}"
     }
-    Regex("^(.+) undone$").matchEntire(text)?.let {
+    cachedRegex("^(.+) undone$").matchEntire(text)?.let {
         return "Восстановлено: ${it.groupValues[1]}"
     }
-    Regex("^Restore all (\\d+)…$").matchEntire(text)?.let {
+    cachedRegex("^Restore all (\\d+)…$").matchEntire(text)?.let {
         return "Восстановить всё (${it.groupValues[1]})…"
     }
-    Regex("^I understand that (\\d+) high-risk or unknown changes? can break features of this phone, and that I can undo them in Restore\\.$").matchEntire(text)?.let {
+    cachedRegex("^I understand that (\\d+) high-risk or unknown changes? can break features of this phone, and that I can undo them in Restore\\.$").matchEntire(text)?.let {
         val n = it.groupValues[1].toInt()
         return if (n == 1) "Я понимаю, что одно изменение с высоким риском или неизвестным назначением может нарушить работу функций телефона и что его можно отменить в разделе «Восстановление»."
         else context.getString(R.string.high_risk_confirmation, n)
     }
-    Regex("^Puts every package Prune ever changed back to the state it had the first time Prune touched it \\((\\d+) packages recorded\\)\\.$").matchEntire(text)?.let {
+    cachedRegex("^Puts every package Prune ever changed back to the state it had the first time Prune touched it \\((\\d+) packages recorded\\)\\.$").matchEntire(text)?.let {
         return context.getString(R.string.restore_current_original_detail, it.groupValues[1].toInt())
     }
-    Regex("^(.+) used of (.+)$").matchEntire(text)?.let {
+    cachedRegex("^(.+) used of (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.format_used_free, it.groupValues[1], it.groupValues[2])
     }
-    Regex("^(.+) free · app caches (.+)$").matchEntire(text)?.let {
+    cachedRegex("^(.+) free · app caches (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.format_free_cache, it.groupValues[1], it.groupValues[2])
     }
-    Regex("^(.+) · cache (.+)$").matchEntire(text)?.let {
+    cachedRegex("^(.+) · cache (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.format_cache_total, it.groupValues[1], it.groupValues[2])
     }
-    Regex("^(\\d+)\\. (.+)$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+)\\. (.+)$").matchEntire(text)?.let {
         val step = it.groupValues[2]
         val id = russianStrings[step]
         val translatedStep = id?.let { resource -> runCatching { context.getString(resource) }.getOrNull() } ?: step
@@ -657,37 +674,37 @@ private fun translateDynamic(text: String, context: android.content.Context): St
     if (text.startsWith("With a computer instead: enable USB debugging")) {
         return context.getString(R.string.computer_method)
     }
-    Regex("^Before: (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Before: (.+)$").matchEntire(text)?.let {
         return "До: " + translateDynamic(it.groupValues[1], context)
     }
-    Regex("^After: (.+)$").matchEntire(text)?.let {
+    cachedRegex("^After: (.+)$").matchEntire(text)?.let {
         return "После: " + translateDynamic(it.groupValues[1], context)
     }
-    Regex("^Last error: (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Last error: (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.last_error, it.groupValues[1])
     }
-    Regex("^Grant both with (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Grant both with (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.shizuku_grant_both, it.groupValues[1])
     }
-    Regex("^Window (.+)× · Transition (.+)× · Animator (.+)×$").matchEntire(text)?.let {
+    cachedRegex("^Window (.+)× · Transition (.+)× · Animator (.+)×$").matchEntire(text)?.let {
         return context.getString(R.string.window_animation_scales, it.groupValues[1], it.groupValues[2], it.groupValues[3])
     }
-    Regex("^(.+) of (.+) packages \\((.+) %\\)$").matchEntire(text)?.let {
+    cachedRegex("^(.+) of (.+) packages \\((.+) %\\)$").matchEntire(text)?.let {
         return "${it.groupValues[1]} из ${it.groupValues[2]} пакетов (${it.groupValues[3]}%)"
     }
-    Regex("^Last scan (.+) · database (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Last scan (.+) · database (.+)$").matchEntire(text)?.let {
         return context.getString(R.string.home_last_scan, it.groupValues[1], it.groupValues[2])
     }
-    Regex("^Undo: (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Undo: (.+)$").matchEntire(text)?.let {
         return "Восстановить: ${it.groupValues[1]}"
     }
-    Regex("^Origin: (.+) · via (.+)$").matchEntire(text)?.let {
+    cachedRegex("^Origin: (.+) · via (.+)$").matchEntire(text)?.let {
         return "Источник: ${it.groupValues[1]} · способ: ${it.groupValues[2]}"
     }
-    Regex("^(\\d+) of (\\d+) changes applied$").matchEntire(text)?.let {
+    cachedRegex("^(\\d+) of (\\d+) changes applied$").matchEntire(text)?.let {
         return "${it.groupValues[1]} из ${it.groupValues[2]} изменений применено"
     }
-    Regex("^Running as (root|ADB \\(shell\\))\\.$").matchEntire(text)?.let {
+    cachedRegex("^Running as (root|ADB \\(shell\\))\\.$").matchEntire(text)?.let {
         return if (it.groupValues[1] == "root") "Работает с root-доступом." else "Работает от имени ADB (shell)."
     }
     return text
