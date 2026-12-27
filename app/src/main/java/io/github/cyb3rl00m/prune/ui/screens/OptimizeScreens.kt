@@ -38,6 +38,7 @@ import io.github.cyb3rl00m.prune.ui.localization.Text
 import io.github.cyb3rl00m.prune.ui.localization.localizedTitle
 import io.github.cyb3rl00m.prune.ui.localization.localizedWhy
 import io.github.cyb3rl00m.prune.ui.localization.localizedRequirement
+import io.github.cyb3rl00m.prune.ui.localization.localizedPermissionLabel
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -245,7 +246,7 @@ fun OptimizeSectionScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav, se
                     if (list.isEmpty() && !loading) item { PruneCard { Text(stringResource(R.string.no_sensitive_permissions)) } }
                     items(list, key = { it.app.packageName }) { ap ->
                         PruneCard(padding = androidx.compose.foundation.layout.PaddingValues(6.dp)) {
-                            PackageRow(ap.app, subtitle = ap.granted.joinToString { it.label }, showStatus = false,
+                            PackageRow(ap.app, subtitle = ap.granted.map { localizedPermissionLabel(it.label) }.joinToString(), showStatus = false,
                                 onClick = { openSettings(ap.app.packageName) })
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                                 TextButton(onClick = { openSettings(ap.app.packageName) }) { Text(stringResource(R.string.settings)) }
