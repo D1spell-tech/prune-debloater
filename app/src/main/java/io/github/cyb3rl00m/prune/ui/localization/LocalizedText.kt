@@ -414,7 +414,7 @@ private val russianStrings = mapOf(
     "files and media" to R.string.permission_files,
     "nearby devices" to R.string.permission_nearby_devices,
     "nearby Wi-Fi devices" to R.string.permission_nearby_wifi,
-    "notifications" to R.string.permission_notifications
+    "notifications" to R.string.permission_notifications,
     "Dedicated rules and known firmware limitations are built in, tested only with simulated devices. Expect surprises: review every change." to R.string.compat_experimental_meaning,
     "Dedicated rules exist and the debloat engine is tested on stock Android, but not on this brand's hardware yet." to R.string.compat_partial_meaning,
     "No dedicated integration. The generic Android rules and the community database are used." to R.string.compat_generic_meaning,
@@ -434,18 +434,18 @@ private val russianStrings = mapOf(
     "Core MIUI packages" to R.string.miui_core_title,
     "Removing the Security app, permission manager or core MIUI packages can bootloop: Prune keeps them locked." to R.string.miui_core_text,
     "Running as root." to R.string.running_as_root,
-    "Connection failed" to R.string.connection_failed
+    "Connection failed" to R.string.connection_failed,
     "History" to R.string.tab_history,
     "On this device" to R.string.tab_on_device,
     "Tools" to R.string.tab_tools,
-    "Root (optional)" to R.string.root_optional_section
+    "Root (optional)" to R.string.root_optional_section,
     "This screen has a single refresh rate, so there is nothing to change." to R.string.no_single_refresh_rate,
     "Changing background access needs Shizuku or root. You can also set each app to \"Restricted\" in Settings → Apps → app → Battery." to R.string.background_change_needs_shizuku,
     "Open Shizuku to allow Prune" to R.string.open_shizuku_allow,
     "Package descriptions come from the Universal Android Debloater Next Generation community list (GPL-3.0). Prune's own safety rules always override it." to R.string.community_description_attribution,
     "Compatibility levels: Fully tested · Partially tested · Experimental · Generic · Unsupported. Prune never calls a device fully supported unless its automated tests ran on it. Share this report when you open an issue on GitHub." to R.string.compatibility_levels_banner,
     "Phones often ship a manufacturer app and a Google app for the same job. Keep the one you use; the others can usually be disabled. Prune never selects them automatically." to R.string.duplicate_apps_help,
-    "Reading…" to R.string.reading_short
+    "Reading…" to R.string.reading_short,
     "Prune has no privileged access right now. Set up Shizuku (or root) to apply directly, or export the plan as an ADB script to run from a computer." to R.string.privileged_access_missing,
     "Review restore…" to R.string.review_restore
 )
