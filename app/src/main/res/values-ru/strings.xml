@@ -548,4 +548,16 @@ adb shell pm enable %1$s
     <string name="uad_rating_recommended">Рекомендуется</string>
     <string name="uad_rating_advanced">Для опытных</string>
     <string name="uad_rating_expert">Для экспертов</string>
+    <plurals name="unused_apps_30_days">
+        <item quantity="one">Более 30 дней не использовалось %1$d приложение</item>
+        <item quantity="few">Более 30 дней не использовались %1$d приложения</item>
+        <item quantity="many">Более 30 дней не использовались %1$d приложений</item>
+        <item quantity="other">Более 30 дней не использовалось %1$d приложения</item>
+    </plurals>
+    <plurals name="apps_ignore_battery">
+        <item quantity="one">%1$d приложение игнорирует оптимизацию батареи</item>
+        <item quantity="few">%1$d приложения игнорируют оптимизацию батареи</item>
+        <item quantity="many">%1$d приложений игнорируют оптимизацию батареи</item>
+        <item quantity="other">%1$d приложения игнорируют оптимизацию батареи</item>
+    </plurals>
 </resources>
