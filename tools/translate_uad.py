@@ -30,13 +30,13 @@ DEFAULT_OUTPUT = ROOT / "app" / "src" / "main" / "assets" / "packages_uad_ru.jso
 
 # Do not let a machine-translation model rewrite commands, package identifiers,
 # links or inline code. The tokens are restored verbatim after translation.
-PROTECTED_PATTERNS = [
-    re.compile(r"https?://[^\s)>\]]+"),
-    re.compile(r"\x60[^\x60]+\x60"),
-    re.compile(r"(?m)^\s*(?:adb|pm|cmd|dumpsys|settings|su)\b[^\n]*"),
-    re.compile(r"\b[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+){2,}\b"),
-    re.compile(r"\b[A-Z][A-Z0-9_]{3,}\b"),
-]
+PROTECTED_PATTERN = re.compile(
+    r"https?://[^\s)>\]]+"
+    r"|\x60[^\x60]+\x60"
+    r"|(?m:^\s*(?:adb|pm|cmd|dumpsys|settings|su)\b[^\n]*)"
+    r"|\b[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+){2,}\b"
+    r"|\b[A-Z][A-Z0-9_]{3,}\b"
+)
 
 
 def install_model() -> None:
@@ -93,16 +93,17 @@ def protect(text: str) -> tuple[str, dict[str, str]]:
     result = text
     token_index = 0
 
-    for pattern in PROTECTED_PATTERNS:
-        def replace(match: re.Match[str]) -> str:
-            nonlocal token_index
-            value = match.group(0)
-            token = f"ZXQPRUNEPROTECTED{token_index:05d}QXZ"
-            token_index += 1
-            replacements[token] = value
-            return token
+    def replace(match: re.Match[str]) -> str:
+        nonlocal token_index
+        value = match.group(0)
+        token = f"ZXQPRUNEPROTECTED{token_index:05d}QXZ"
+        token_index += 1
+        replacements[token] = value
+        return token
 
-        result = pattern.sub(replace, result)
+    # A single substitution pass is important: generated placeholder tokens
+    # must never be scanned again by the uppercase-constant matcher.
+    result = PROTECTED_PATTERN.sub(replace, text)
 
     return result, replacements
 
