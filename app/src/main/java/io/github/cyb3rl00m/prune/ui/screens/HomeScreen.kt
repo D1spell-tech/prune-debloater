@@ -166,7 +166,7 @@ fun HomeScreen(vm: AppViewModel, nav: Nav) {
                 LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)),
                     trackColor = MaterialTheme.colorScheme.surfaceVariant)
                 Spacer(Modifier.height(8.dp))
-                Text("$done of $total packages (${(fraction * 100).toInt()} %)", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.packages_progress_format, done, total, (fraction * 100).toInt()), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = { nav.tab(Routes.DEBLOAT) }, modifier = Modifier.fillMaxWidth().testTag("home_debloat")) {
                     Icon(Icons.Outlined.ContentCut, null, Modifier.size(18.dp))
@@ -182,7 +182,7 @@ fun HomeScreen(vm: AppViewModel, nav: Nav) {
                     Icon(Icons.Outlined.Apps, null, tint = MaterialTheme.colorScheme.secondary)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("${scan.duplicates.size} app types installed more than once", style = MaterialTheme.typography.titleSmall)
+                        Text(pluralStringResource(R.plurals.duplicate_app_types, scan.duplicates.size, scan.duplicates.size), style = MaterialTheme.typography.titleSmall)
                         Text(scan.duplicates.take(3).map { localizedDuplicateCategory(it.name) }.joinToString() +
                             if (scan.duplicates.size > 3) "…" else "",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
