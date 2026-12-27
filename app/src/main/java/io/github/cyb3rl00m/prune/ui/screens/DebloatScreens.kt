@@ -49,7 +49,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.cyb3rl00m.prune.R
-import io.github.cyb3rl00m.prune.R
 import io.github.cyb3rl00m.prune.core.model.RemovalMethod
 import io.github.cyb3rl00m.prune.core.plan.DebloatLevel
 import io.github.cyb3rl00m.prune.core.plan.PlanBuilder
