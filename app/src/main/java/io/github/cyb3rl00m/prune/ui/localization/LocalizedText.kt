@@ -104,7 +104,7 @@ private val russianStrings = mapOf(
     "No packages" to R.string.no_packages,
     "Nothing matches these filters." to R.string.no_filter_matches,
     "This package is not installed." to R.string.package_not_installed,
-    "Protected" to R.string.protected,
+    "Protected" to R.string.risk_protected_label,
     "Prune will not disable or remove this package." to R.string.package_will_not_change,
     "What it is" to R.string.what_it_is,
     "Before you change it" to R.string.before_you_change,
