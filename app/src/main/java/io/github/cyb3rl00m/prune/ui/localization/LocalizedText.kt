@@ -25,6 +25,7 @@ private val russianStrings = mapOf(
     "Packages" to R.string.nav_packages,
     "Optimize" to R.string.nav_optimize,
     "Restore" to R.string.nav_restore,
+    "On this device" to R.string.on_this_device,
     "Settings" to R.string.settings,
     "Language" to R.string.language,
     "System default" to R.string.language_system,
@@ -565,7 +566,7 @@ private fun translateDynamic(text: String, context: android.content.Context): St
         if (label != null) return "${it.groupValues[1]} ${label.lowercase(Locale.ROOT)}"
     }
     Regex("^On this device \\((\\d+)\\)$").matchEntire(text)?.let {
-        return "На устройстве (${it.groupValues[1]})"
+        return context.getString(R.string.on_this_device) + " (${it.groupValues[1]})"
     }
     Regex("^Access: (.+)$").matchEntire(text)?.let {
         return "Доступ: ${it.groupValues[1]}"
