@@ -21,7 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Text
+import io.github.cyb3rl00m.prune.ui.localization.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.cyb3rl00m.prune.BuildConfig
 import io.github.cyb3rl00m.prune.core.model.RemovalMethod
+import io.github.cyb3rl00m.prune.core.settings.AppLanguage
 import io.github.cyb3rl00m.prune.core.settings.ThemeMode
 import io.github.cyb3rl00m.prune.ui.AppViewModel
 import io.github.cyb3rl00m.prune.ui.Nav
@@ -190,6 +191,17 @@ fun SettingsScreen(vm: AppViewModel, nav: Nav) {
     val s by vm.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
     ScreenScaffold("Settings", nav, "settings") {
+        item { SectionHeader("Language") }
+        item {
+            PruneCard {
+                AppLanguage.entries.forEach { language ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(s.language == language, { vm.update { setLanguage(language) } })
+                        Text(language.label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        }
         item { SectionHeader("Appearance") }
         item {
             PruneCard {
