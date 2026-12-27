@@ -104,8 +104,8 @@ fun localizedPermissionLabel(label: String): String = stringResource(
         "physical activity" -> R.string.permission_physical_activity
         "photos" -> R.string.permission_photos
         "videos" -> R.string.permission_videos
-        "music and audio" -> R.string.permission_music_audio
-        "files and media" -> R.string.permission_files_media
+        "music and audio" -> R.string.permission_music
+        "files and media" -> R.string.permission_files
         "nearby devices" -> R.string.permission_nearby_devices
         "nearby Wi-Fi devices" -> R.string.permission_nearby_wifi
         "notifications" -> R.string.permission_notifications
