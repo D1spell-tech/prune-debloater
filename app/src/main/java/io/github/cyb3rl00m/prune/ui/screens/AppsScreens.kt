@@ -92,14 +92,14 @@ fun AppsScreen(vm: AppViewModel, nav: Nav) {
             OutlinedTextField(
                 value = query, onValueChange = { query = it }, singleLine = true,
                 leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                placeholder = { Text("Search name or package") },
+                placeholder = { Text(stringResource(R.string.search_package)) },
                 modifier = Modifier.fillMaxWidth().testTag("search"),
                 shape = MaterialTheme.shapes.large,
             )
         }
         item {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(source == null, { source = null }, { Text("All sources") })
+                FilterChip(source == null, { source = null }, { Text(stringResource(R.string.all_sources)) })
                 Source.entries.forEach { s ->
                     val n = scan.apps.count { it.classification.source == s }
                     if (n > 0) FilterChip(source == s, { source = if (source == s) null else s }, { Text("${s.label} ($n)") })
@@ -165,9 +165,9 @@ fun AppDetailScreen(vm: AppViewModel, nav: Nav, pkg: String) {
                         Icon(Icons.Outlined.Lock, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.width(10.dp))
                         Column {
-                            Text("Protected", style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(R.string.risk_protected_label), style = MaterialTheme.typography.titleSmall)
                             Text(r, style = MaterialTheme.typography.bodyMedium)
-                            Text("Prune will not disable or remove this package.", style = MaterialTheme.typography.bodySmall,
+                            Text(stringResource(R.string.package_will_not_change), style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
@@ -254,24 +254,24 @@ fun AppDetailScreen(vm: AppViewModel, nav: Nav, pkg: String) {
                 if (!app.isLocked && app.facts.isSystem || (!app.isLocked && c.source == Source.PRELOAD)) {
                     when (app.status) {
                         PackageStatus.ENABLED -> {
-                            Button(onClick = { review(ChangeType.DISABLE) }, modifier = Modifier.fillMaxWidth().testTag("action_disable")) { Text("Disable…") }
+                            Button(onClick = { review(ChangeType.DISABLE) }, modifier = Modifier.fillMaxWidth().testTag("action_disable")) { Text(stringResource(R.string.disable)) }
                             if (app.facts.isSystem) {
                                 Spacer(Modifier.height(6.dp))
-                                OutlinedButton(onClick = { review(ChangeType.UNINSTALL_USER) }, modifier = Modifier.fillMaxWidth()) { Text("Uninstall for this user…") }
+                                OutlinedButton(onClick = { review(ChangeType.UNINSTALL_USER) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.uninstall_for_user)) }
                             }
                         }
                         PackageStatus.DISABLED -> {
-                            Button(onClick = { review(ChangeType.ENABLE) }, modifier = Modifier.fillMaxWidth().testTag("action_enable")) { Text("Enable…") }
+                            Button(onClick = { review(ChangeType.ENABLE) }, modifier = Modifier.fillMaxWidth().testTag("action_enable")) { Text(stringResource(R.string.enable)) }
                             if (app.facts.isSystem) {
                                 Spacer(Modifier.height(6.dp))
-                                OutlinedButton(onClick = { review(ChangeType.UNINSTALL_USER) }, modifier = Modifier.fillMaxWidth()) { Text("Uninstall for this user…") }
+                                OutlinedButton(onClick = { review(ChangeType.UNINSTALL_USER) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.uninstall_for_user)) }
                             }
                         }
-                        PackageStatus.REMOVED -> Button(onClick = { review(ChangeType.ENABLE) }, modifier = Modifier.fillMaxWidth().testTag("action_restore")) { Text("Reinstall and enable…") }
+                        PackageStatus.REMOVED -> Button(onClick = { review(ChangeType.ENABLE) }, modifier = Modifier.fillMaxWidth().testTag("action_restore")) { Text(stringResource(R.string.reinstall_enable)) }
                     }
                     if (!access.privileged) {
                         Spacer(Modifier.height(6.dp))
-                        Text("Needs Shizuku or root to apply, or export the change as an ADB script on the next screen.",
+                        Text(stringResource(R.string.needs_shizuku),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Spacer(Modifier.height(6.dp))
@@ -282,7 +282,7 @@ fun AppDetailScreen(vm: AppViewModel, nav: Nav, pkg: String) {
                             context.startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}")))
                         },
                         modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Uninstall app (system dialog)") }
+                    ) { Text(stringResource(R.string.uninstall_system_dialog)) }
                     Spacer(Modifier.height(6.dp))
                 }
                 OutlinedButton(
@@ -292,7 +292,7 @@ fun AppDetailScreen(vm: AppViewModel, nav: Nav, pkg: String) {
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                ) { Text("Open in Android Settings") }
+                ) { Text(stringResource(R.string.open_android_settings)) }
             }
         }
         item { Spacer(Modifier.size(8.dp).padding(4.dp)) }
