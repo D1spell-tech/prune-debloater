@@ -59,7 +59,7 @@ def install_model() -> None:
         raise RuntimeError(
             "No direct English → Russian model is listed. Check the Argos package index."
         )
-    # Prefer the newest listed package; the index order is maintained by Argos.
+    # Use the first direct English → Russian model returned by the Argos index.
     package = candidates[0]
     print(f"Downloading and installing {package}…", flush=True)
     argostranslate.package.install_from_path(package.download())
@@ -141,6 +141,8 @@ def main() -> int:
 
     if args.install_model:
         install_model()
+        print("Model setup complete. Run the script again without --install-model to translate descriptions.")
+        return 0
 
     if not args.input.is_file():
         raise RuntimeError(f"Input database not found: {args.input}")
