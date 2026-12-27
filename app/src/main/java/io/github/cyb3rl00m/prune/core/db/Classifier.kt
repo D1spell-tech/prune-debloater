@@ -43,6 +43,7 @@ class Classifier(private val db: PackageDatabase, private val device: DeviceCont
                 notes = emptyList(), groups = emptySet(), warnings = emptyList(), lockedReason = null,
                 recommendedAction = RecommendedAction.REVIEW, inDatabase = false, recovery = recoveryFor(facts),
                 recoveryUsesSystemTemplate = facts.isSystem,
+                recoveryUsesUserTemplate = !facts.isSystem,
             )
         }
 
@@ -82,6 +83,7 @@ class Classifier(private val db: PackageDatabase, private val device: DeviceCont
             manufacturer = manufacturer, recovery = recovery, regional = regional,
             descriptionRu = uad?.descriptionRu,
             recoveryUsesSystemTemplate = curated?.recovery == null && facts.isSystem,
+            recoveryUsesUserTemplate = curated?.recovery == null && !facts.isSystem,
         )
 
         db.lockedReason(pkg)?.let { return locked(it) }
@@ -144,6 +146,7 @@ class Classifier(private val db: PackageDatabase, private val device: DeviceCont
             consequences = curated?.consequences, recovery = recovery, regional = regional,
             descriptionRu = uad?.descriptionRu,
             recoveryUsesSystemTemplate = curated?.recovery == null && facts.isSystem,
+            recoveryUsesUserTemplate = curated?.recovery == null && !facts.isSystem,
         )
     }
 
