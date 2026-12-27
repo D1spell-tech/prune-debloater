@@ -561,4 +561,5 @@ adb shell pm enable %1$s
         <item quantity="other">%1$d приложения игнорируют оптимизацию батареи</item>
     </plurals>
     <string name="access_limited_detail">Prune может сканировать приложения и показывать их описание. Для изменения системных приложений настрой Shizuku — root не требуется.</string>
+    <string name="requires_format">Требуется: %1$s</string>
 </resources>
