@@ -88,7 +88,7 @@
     <string name="no_packages">Приложения не найдены</string>
     <string name="no_filter_matches">Нет приложений, соответствующих фильтрам.</string>
     <string name="package_not_installed">Этот пакет не установлен.</string>
-    <string name="protected">Защищено</string>
+    <string name="risk_protected_label">Защищено</string>
     <string name="package_will_not_change">Prune не будет отключать или удалять этот пакет.</string>
     <string name="what_it_is">Описание</string>
     <string name="before_you_change">Перед изменением</string>
