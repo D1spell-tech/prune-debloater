@@ -143,7 +143,7 @@ fun OptimizeSectionScreen(vm: AppViewModel, ovm: OptimizeViewModel, nav: Nav, se
                 Spacer(Modifier.height(4.dp))
                 Text(section.localizedWhy(), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(8.dp))
-                Pill("Requires: ${section.requirement}", MaterialTheme.colorScheme.secondary)
+                Pill(stringResource(R.string.requires_format, section.localizedRequirement()), MaterialTheme.colorScheme.secondary)
             }
         }
         if (loading) item {
