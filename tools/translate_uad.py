@@ -44,8 +44,9 @@ def install_model() -> None:
         import argostranslate.package
     except ImportError as exc:
         raise RuntimeError(
-            "Argos Translate is missing. Install it with: "
-            "python -m pip install argostranslate"
+            "Argos Translate could not be imported. "
+            f"Underlying import error: {exc}. "
+            "Check the Python environment and native dependencies."
         ) from exc
 
     print("Updating the Argos model index…", flush=True)
@@ -71,8 +72,9 @@ def get_translator() -> Callable[[str], str]:
         import argostranslate.translate
     except ImportError as exc:
         raise RuntimeError(
-            "Argos Translate is missing. Install it with: "
-            "python -m pip install argostranslate"
+            "Argos Translate could not be imported. "
+            f"Underlying import error: {exc}. "
+            "Check the Python environment and native dependencies."
         ) from exc
 
     english = argostranslate.translate.get_language_from_code("en")
