@@ -540,10 +540,7 @@
     <string name="opt_compilation_title">Оптимизация приложений</string>
     <string name="opt_compilation_why">После обновления приложения Android некоторое время запускает его код в интерпретируемом режиме, пока ночное обслуживание (обычно во время зарядки) не выполнит компиляцию. Эта же фоновая задача (cmd package bg-dexopt-job) может быть запущена вручную: Android оптимизирует часто используемые участки кода на основе статистики приложения. Процесс занимает несколько минут и расходует заряд.</string>
     <string name="opt_compilation_requirement">Shizuku или root</string>
-    <string name="recovery_system_instructions">Восстанови приложение в Prune (вкладка «Восстановление») или с компьютера:
-adb shell pm install-existing %1$s
-adb shell pm enable %1$s
-Сброс к заводским настройкам также вернёт приложение.</string>
+        <string name="recovery_system_instructions">Восстанови приложение в Prune (вкладка «Восстановление») или с компьютера:\nadb shell pm install-existing %1$s\nadb shell pm enable %1$s\nСброс к заводским настройкам также вернёт приложение.</string>
     <string name="recovery_user_instructions">Если приложение отключено, включи его в Prune или в Настройки → Приложения. Если оно удалено, установи его снова из магазина приложений.</string>
     <string name="uad_rating_recommended">Рекомендуется</string>
     <string name="uad_rating_advanced">Для опытных</string>
