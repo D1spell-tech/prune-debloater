@@ -41,12 +41,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.cyb3rl00m.prune.R
 import io.github.cyb3rl00m.prune.R
 import io.github.cyb3rl00m.prune.core.model.RemovalMethod
 import io.github.cyb3rl00m.prune.core.plan.DebloatLevel
@@ -147,7 +149,7 @@ fun CustomizeScreen(vm: AppViewModel, nav: Nav, level: DebloatLevel) {
                 onClick = { vm.reviewProfile(); nav.go(Routes.REVIEW) },
                 enabled = selected.isNotEmpty() || bgCount > 0,
                 modifier = Modifier.fillMaxWidth().testTag("review_changes"),
-            ) { Text("Review ${selected.size + bgCount} changes") }
+            ) { Text(pluralStringResource(R.plurals.review_changes_button, selected.size + bgCount, selected.size + bgCount)) }
         },
     ) {
         item { SectionHeader("Features you use") }
