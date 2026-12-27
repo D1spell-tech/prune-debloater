@@ -540,10 +540,7 @@
     <string name="opt_compilation_title">App compilation</string>
     <string name="opt_compilation_why">After app updates, Android runs apps partly interpreted until idle maintenance compiles them, usually at night while charging. Running the same background compilation job now (cmd package bg-dexopt-job) compiles frequently used code paths for every app using its usage profile. It takes several minutes and uses battery.</string>
     <string name="opt_compilation_requirement">Shizuku or root</string>
-    <string name="recovery_system_instructions">Restore it in Prune (Restore tab), or from a computer:
-adb shell pm install-existing %1$s
-adb shell pm enable %1$s
-A factory reset also brings it back.</string>
+        <string name="recovery_system_instructions">Restore it in Prune (Restore tab), or from a computer:\nadb shell pm install-existing %1$s\nadb shell pm enable %1$s\nA factory reset also brings it back.</string>
     <string name="recovery_user_instructions">If disabled, enable it in Prune or Settings → Apps. If uninstalled, install it again from its app store.</string>
     <string name="uad_rating_recommended">Recommended</string>
     <string name="uad_rating_advanced">Advanced</string>
