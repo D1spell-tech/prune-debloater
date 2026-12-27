@@ -86,29 +86,29 @@ fun localizedDuplicateCategory(name: String): String {
 @Composable
 fun localizedPermissionLabel(label: String): String {
     return when (label) {
-        "precise location" -> R.string.permission_precise_location
-        "approximate location" -> R.string.permission_approx_location
-        "background location" -> R.string.permission_background_location
-        "camera" -> R.string.permission_camera
-        "microphone" -> R.string.permission_microphone
-        "contacts" -> R.string.permission_contacts
-        "edit contacts" -> R.string.permission_edit_contacts
-        "calendar" -> R.string.permission_calendar
-        "read SMS" -> R.string.permission_read_sms
-        "send SMS" -> R.string.permission_send_sms
-        "receive SMS" -> R.string.permission_receive_sms
-        "call log" -> R.string.permission_call_log
-        "make calls" -> R.string.permission_make_calls
-        "phone state" -> R.string.permission_phone_state
-        "body sensors" -> R.string.permission_body_sensors
-        "physical activity" -> R.string.permission_physical_activity
-        "photos" -> R.string.permission_photos
-        "videos" -> R.string.permission_videos
-        "music and audio" -> R.string.permission_music
-        "files and media" -> R.string.permission_files
-        "nearby devices" -> R.string.permission_nearby_devices
-        "nearby Wi-Fi devices" -> R.string.permission_nearby_wifi
-        "notifications" -> R.string.permission_notifications
-        else -> return label
+        "precise location" -> stringResource(R.string.permission_precise_location)
+        "approximate location" -> stringResource(R.string.permission_approx_location)
+        "background location" -> stringResource(R.string.permission_background_location)
+        "camera" -> stringResource(R.string.permission_camera)
+        "microphone" -> stringResource(R.string.permission_microphone)
+        "contacts" -> stringResource(R.string.permission_contacts)
+        "edit contacts" -> stringResource(R.string.permission_edit_contacts)
+        "calendar" -> stringResource(R.string.permission_calendar)
+        "read SMS" -> stringResource(R.string.permission_read_sms)
+        "send SMS" -> stringResource(R.string.permission_send_sms)
+        "receive SMS" -> stringResource(R.string.permission_receive_sms)
+        "call log" -> stringResource(R.string.permission_call_log)
+        "make calls" -> stringResource(R.string.permission_make_calls)
+        "phone state" -> stringResource(R.string.permission_phone_state)
+        "body sensors" -> stringResource(R.string.permission_body_sensors)
+        "physical activity" -> stringResource(R.string.permission_physical_activity)
+        "photos" -> stringResource(R.string.permission_photos)
+        "videos" -> stringResource(R.string.permission_videos)
+        "music and audio" -> stringResource(R.string.permission_music)
+        "files and media" -> stringResource(R.string.permission_files)
+        "nearby devices" -> stringResource(R.string.permission_nearby_devices)
+        "nearby Wi-Fi devices" -> stringResource(R.string.permission_nearby_wifi)
+        "notifications" -> stringResource(R.string.permission_notifications)
+        else -> label
     }
 }
