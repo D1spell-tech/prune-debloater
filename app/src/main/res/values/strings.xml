@@ -548,4 +548,12 @@ A factory reset also brings it back.</string>
     <string name="uad_rating_recommended">Recommended</string>
     <string name="uad_rating_advanced">Advanced</string>
     <string name="uad_rating_expert">Expert</string>
+    <plurals name="unused_apps_30_days">
+        <item quantity="one">%1$d app unused for 30+ days</item>
+        <item quantity="other">%1$d apps unused for 30+ days</item>
+    </plurals>
+    <plurals name="apps_ignore_battery">
+        <item quantity="one">%1$d app ignores battery optimization</item>
+        <item quantity="other">%1$d apps ignore battery optimization</item>
+    </plurals>
 </resources>
