@@ -33,7 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -67,10 +67,11 @@ fun RestoreScreen(vm: AppViewModel, nav: Nav) {
 
     ScreenScaffold("Restore", null, "restore", subtitle = "History, undo and recovery") {
         item {
+            val localizedContext = LocalContext.current
             val tabs = listOf(
-                stringResource(R.string.tab_history),
-                "${stringResource(R.string.tab_on_device)} (${off.size})",
-                stringResource(R.string.tab_tools),
+                localizedContext.getString(R.string.tab_history),
+                "${localizedContext.getString(R.string.tab_on_device)} (${off.size})",
+                localizedContext.getString(R.string.tab_tools),
             )
             TabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.surface) {
                 tabs.forEachIndexed { i, label ->
