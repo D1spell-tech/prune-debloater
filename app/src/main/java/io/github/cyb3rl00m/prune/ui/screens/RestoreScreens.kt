@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text as MaterialText
 import io.github.cyb3rl00m.prune.ui.localization.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -66,9 +67,19 @@ fun RestoreScreen(vm: AppViewModel, nav: Nav) {
 
     ScreenScaffold("Restore", null, "restore", subtitle = "History, undo and recovery") {
         item {
+            val tabs = listOf(
+                stringResource(R.string.tab_history),
+                "${stringResource(R.string.tab_on_device)} (${off.size})",
+                stringResource(R.string.tab_tools),
+            )
             TabRow(selectedTabIndex = tab, containerColor = MaterialTheme.colorScheme.surface) {
-                listOf("History", "On this device (${off.size})", "Tools").forEachIndexed { i, t ->
-                    Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t, maxLines = 1) }, modifier = Modifier.testTag("restore_tab_$i"))
+                tabs.forEachIndexed { i, label ->
+                    Tab(
+                        selected = tab == i,
+                        onClick = { tab = i },
+                        text = { MaterialText(label, maxLines = 1) },
+                        modifier = Modifier.testTag("restore_tab_$i"),
+                    )
                 }
             }
         }
